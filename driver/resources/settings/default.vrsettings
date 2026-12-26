@@ -1,0 +1,20 @@
+{
+  "driver_swingwand": {
+    "enable": true,
+    "virtualHeadset": true,
+    "phoneAddress": "",
+    "headHeight": 1.6,
+    "displayFrequency": 0.0,
+    "viewAngle": 80.0,
+    "windowWidth": 0,
+    "windowHeight": 0,
+    "renderWidth": 1920,
+    "renderHeight": 1080,
+    "handSide": 0.18,
+    "handHeight": 1.05,
+    "handForward": 0.35,
+    "reach": 0.45,
+    "pitchOffset": 0.0,
+    "extraPrediction": 0.0
+  }
+}

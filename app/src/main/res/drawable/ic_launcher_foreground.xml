@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A phone held like a wand: the light blade leaves its top edge and trails a swing. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:rotation="45">
+        <path android:pathData="M54,62L54,29A33,33 0,0 0,25.4 45.5Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="54" android:startY="45" android:endX="28" android:endY="50">
+                    <item android:offset="0" android:color="#B34DE3FF" />
+                    <item android:offset="1" android:color="#004DE3FF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M54,58V31" android:strokeWidth="11" android:strokeLineCap="round" android:strokeColor="#334DE3FF" />
+        <path android:pathData="M54,58V31" android:strokeWidth="7" android:strokeLineCap="round" android:strokeColor="#FF4DE3FF" />
+        <path android:pathData="M54,58V31" android:strokeWidth="3" android:strokeLineCap="round" android:strokeColor="#FFFFFFFF" />
+        <path android:fillColor="#FFF4F6FF" android:pathData="M50,54H58A3.5,3.5 0,0 1,61.5 57.5V82.5A3.5,3.5 0,0 1,58 86H50A3.5,3.5 0,0 1,46.5 82.5V57.5A3.5,3.5 0,0 1,50 54Z" />
+        <path android:fillColor="#FF1B1650" android:pathData="M50.2,56H57.8A1.7,1.7 0,0 1,59.5 57.7V82.3A1.7,1.7 0,0 1,57.8 84H50.2A1.7,1.7 0,0 1,48.5 82.3V57.7A1.7,1.7 0,0 1,50.2 56Z" />
+        <path android:fillColor="#FF4DE3FF" android:pathData="M50.6,72a3.4,3.4 0,1 0,6.8 0a3.4,3.4 0,1 0,-6.8 0Z" />
+    </group>
+</vector>
