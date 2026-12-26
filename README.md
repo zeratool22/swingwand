@@ -1,83 +1,84 @@
 # SwingWand
 
-갤럭시 폰을 SteamVR 컨트롤러로 쓰는 프로그램. VR 헤드셋 없이 모니터로 볼 수 있도록 가상 헤드셋도 함께 제공한다.
+**English** | [한국어](README.ko.md)
 
-> HTC, Valve, 삼성전자, Beat Games와 관계없는 비공식 개인 프로젝트다. 언급한 이름과 상표는 각 소유자의 것이다.
+Use your Android phone as a SteamVR controller. No VR headset needed: a virtual headset shows the game on your monitor.
 
-- `app/` — 폰 앱. 자이로와 가속도계로 자세를 계산해 Wi-Fi(UDP)로 보낸다. 카메라와 ARCore는 쓰지 않는다.
-- `driver/` — SteamVR 드라이버. 폰을 Vive 컨트롤러로, 모니터 창을 헤드셋으로 등록한다.
-- `tools/` — 드라이버 빌드와 설치 스크립트.
-- `PROTOCOL.md` — 폰과 PC 사이의 통신 규격.
+> This is an unofficial personal project. It is not affiliated with HTC, Valve, Samsung Electronics or Beat Games. All names and trademarks belong to their owners.
 
-## 확인한 환경
+- `app/`: the phone app. It works out the phone's orientation from the gyroscope and accelerometer and sends it over Wi-Fi (UDP). It does not use the camera or ARCore.
+- `driver/`: the SteamVR driver. It registers the phone as a Vive controller and a monitor window as the headset.
+- `tools/`: scripts that build and install the driver.
+- [`PROTOCOL.md`](PROTOCOL.md): the messages between the phone and the PC.
 
-- 폰: 갤럭시 Z 폴드5, 갤럭시 S20(Android 13)
-- PC: Windows 10 한 대, SteamVR 2.19.7
+## Tested with
 
-두 폰을 양손으로 써서 비트세이버를 플레이해 봤다. 다른 기기에서는 시험하지 않았다. 앱은 Android 10 이상과 자이로 센서가 필요하다.
+- Phones: Galaxy Z Fold5, Galaxy S20 (Android 13)
+- PC: one Windows 10 machine, SteamVR 2.19.7
 
-## 보안
+I have played Beat Saber with these two phones, one in each hand. Nothing else has been tested. The app needs Android 10 or later and a gyroscope.
 
-폰과 PC 사이의 통신에는 암호화도 인증도 없다. 같은 네트워크의 다른 기기가 조작 신호를 엿보거나 흉내 낼 수 있으므로, 믿을 수 있는 집 네트워크에서만 쓴다.
+## Security
 
-## 설치
+The connection between the phone and the PC is neither encrypted nor authenticated. Another device on the same network could read or fake controller input, so use it only on a home network you trust.
 
-1. 아래 "빌드"대로 폰 앱과 드라이버를 빌드한다.
-2. 폰에 앱을 설치한다: `adb install app/build/outputs/apk/debug/app-debug.apk`
-3. SteamVR을 끄고 드라이버를 등록한다: `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
+## Install
 
-드라이버를 등록하면 가상 헤드셋이 켜진다. 실제 헤드셋을 쓰려면 등록을 해제하거나 `virtualHeadset`을 false로 바꾼다.
-해제는 3번 명령에서 `install`을 `uninstall`로 바꿔 실행한다.
+1. Build the phone app and the driver as described under [Build](#build).
+2. Install the app on the phone: `adb install app/build/outputs/apk/debug/app-debug.apk`
+3. Close SteamVR and register the driver: `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
 
-## 사용법
+Registering the driver turns on the virtual headset. To use a real headset, unregister the driver or set `virtualHeadset` to false.
+To unregister, run the command in step 3 with `uninstall` instead of `install`.
 
-1. 폰과 PC를 같은 공유기에 연결하고 폰에서 SwingWand를 연다.
-2. PC에서 SteamVR을 켠다. 폰 화면이 "PC 연결됨"으로 바뀐다.
-3. 폰 윗모서리가 모니터를, 화면이 위를 향하게 들고 볼륨 버튼을 누른다. 그 방향이 정면이 된다.
-4. 게임 중 방향이 틀어지면 3번을 다시 한다. 폰을 책상에 1.5초 이상 두면 자이로 영점도 다시 잡는다.
+## Use
 
-양손으로 쓰려면 폰 두 대에서 앱을 열고 한쪽을 왼손으로 바꾼다. 정면은 폰마다 볼륨 버튼으로 따로 맞춘다.
-두 폰이 같은 손으로 설정돼 있으면 나중에 연결된 폰이 반대쪽 손을 맡는다.
+1. Connect the phone and the PC to the same router and open SwingWand on the phone.
+2. Start SteamVR on the PC. The phone shows "Connected to PC".
+3. Hold the phone with its top edge pointing at the monitor and its screen facing up, then press a volume button. That direction becomes forward.
+4. If the direction drifts while you play, repeat step 3. Leaving the phone on a table for at least 1.5 seconds also recalibrates the gyroscope.
 
-SteamVR의 "직접 디스플레이 모드" 안내는 닫는다. 가상 헤드셋은 모니터 창으로만 동작한다.
-게임 화면은 "Headset Window"라는 창 하나로 주 모니터를 꽉 채워 나온다.
-다른 창으로 갈 때는 Alt+Tab을 쓴다.
+To play with both hands, open the app on two phones and switch one of them to the left hand. Set forward on each phone with its own volume button.
+If both phones are set to the same hand, the one that connects later takes the other hand.
 
-폰을 휘두를 때는 손목 스트랩이나 그립 케이스를 쓴다.
+Dismiss SteamVR's message about Direct Display Mode. The virtual headset only works as a window on the monitor.
+The game fills the primary monitor in a single window called "Headset Window". Press Alt+Tab to switch to another window.
 
-## 한계
+Use a wrist strap or a grip case when you swing the phone.
 
-- 손의 회전만 측정한다. 위치는 팔 길이를 가정해 회전에서 계산하므로, 회전 없이 손만 옮기면 움직이지 않는다.
-- 머리는 움직이지 않는다. 몸을 피해야 하는 벽은 게임 설정에서 끈다.
-- 나침반을 쓰지 않으므로 좌우 방향이 천천히 틀어진다.
+## Limitations
 
-## 설정
+- Only the rotation of your hand is measured. Its position is estimated from that rotation and an assumed arm length, so moving your hand without turning it does nothing.
+- Your head does not move. Turn off walls you have to dodge in the game's settings.
+- The compass is not used, so the left-right direction drifts slowly.
 
-SteamVR을 끄고 Steam 설치 폴더의 `config\steamvr.vrsettings`(보통 `C:\Program Files (x86)\Steam\config\steamvr.vrsettings`)에 `driver_swingwand` 항목을 넣어 바꾼다.
-전체 목록과 기본값은 `driver/resources/settings/default.vrsettings`에 있다.
+## Settings
 
-| 이름 | 의미 |
+Close SteamVR and add a `driver_swingwand` section to `config\steamvr.vrsettings` in your Steam folder (usually `C:\Program Files (x86)\Steam\config\steamvr.vrsettings`).
+`driver/resources/settings/default.vrsettings` lists every setting and its default.
+
+| Name | Meaning |
 |---|---|
-| `reach` | 회전 중심에서 손까지의 거리(m). 크면 같은 회전에 손이 더 많이 움직인다. 0이면 손 위치 고정 |
-| `handSide`, `handHeight`, `handForward` | 손의 기본 위치(m) |
-| `pitchOffset` | 세이버를 위로 기울이는 각도(도) |
-| `extraPrediction` | 추가로 앞서 예측할 시간(초) |
-| `headHeight` | 눈높이(m) |
-| `windowWidth`, `windowHeight`, `renderWidth`, `renderHeight`, `displayFrequency` | 가상 헤드셋 화면. 창 크기와 주사율이 0이면 주 모니터에 맞춘다. 게임이 버거우면 `renderWidth`와 `renderHeight`를 낮춘다 |
-| `viewAngle` | 화면의 세로 시야각(도). 작으면 확대되고, 크면 더 넓게 보인다 |
-| `virtualHeadset` | 실제 헤드셋을 쓸 때는 false |
-| `phoneAddress` | 자동으로 못 찾을 때 폰의 IP 주소 |
+| `reach` | Distance from the center of rotation to the hand (m). Larger values move the hand further for the same rotation. 0 keeps the hand in place |
+| `handSide`, `handHeight`, `handForward` | Resting position of the hand (m) |
+| `pitchOffset` | Tilts the saber up (degrees) |
+| `extraPrediction` | Extra time to predict ahead (seconds) |
+| `headHeight` | Eye height (m) |
+| `windowWidth`, `windowHeight`, `renderWidth`, `renderHeight`, `displayFrequency` | The virtual headset's display. A window size or refresh rate of 0 follows the primary monitor. If a game runs slowly, lower `renderWidth` and `renderHeight` |
+| `viewAngle` | Vertical field of view (degrees). Smaller zooms in, larger shows more |
+| `virtualHeadset` | Set to false when you use a real headset |
+| `phoneAddress` | The phone's IP address, for when it is not found automatically |
 
-## 빌드
+## Build
 
-- 폰 앱: JDK 21과 Android SDK 36이 필요하다. SDK 위치는 `ANDROID_HOME` 환경 변수로 알려 준다.
-  `./gradlew testDebugUnitTest lintDebug assembleDebug` (Windows 명령 창에서는 `gradlew.bat`)
-- 드라이버: Visual Studio의 C++ 도구와 CMake가 필요하다. Git Bash에서 `bash tools/build_driver.sh`를 실행하면 단위 시험까지 하고 `dist/swingwand`에 만든다.
+- Phone app: needs JDK 21 and Android SDK 36. Set the `ANDROID_HOME` environment variable to the SDK folder, then run
+  `./gradlew testDebugUnitTest lintDebug assembleDebug` (`gradlew.bat` in a Windows command prompt).
+- Driver: needs the Visual Studio C++ tools and CMake. Run `bash tools/build_driver.sh` in Git Bash. It also runs the unit tests and puts the driver in `dist/swingwand`.
 
-## 라이선스
+## License
 
-이 프로젝트의 코드는 MIT 라이선스를 따른다. 전문은 `LICENSE`에 있다.
+The code in this project is under the MIT License. See [`LICENSE`](LICENSE).
 
-## 외부 코드
+## Third-party code
 
-`driver/third_party/openvr/`는 Valve의 OpenVR SDK 헤더이며, 같은 폴더의 `LICENSE`(BSD 3-Clause)를 따른다.
+`driver/third_party/openvr/` contains a header from Valve's OpenVR SDK, under the BSD 3-Clause license in the same folder.
