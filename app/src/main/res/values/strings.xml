@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system">System</string>
+    <string name="grip">Grip</string>
+    <string name="menu">Pause\n(Menu)</string>
+    <string name="trigger">Trigger\n\nVolume button = set forward</string>
+    <string name="right_hand">Right hand (tap to change)</string>
+    <string name="left_hand">Left hand (tap to change)</string>
+    <string name="no_sensors">This phone lacks the required sensors</string>
+    <string name="connected">Connected to PC %1$s</string>
+    <string name="network_error">Network error: %1$s</string>
+    <string name="waiting">Waiting for the PC\nStart SteamVR on the same network</string>
+    <string name="calibrating">Calibrating</string>
+    <string name="drift_hint">Drifting? Point at the screen and press volume</string>
+</resources>

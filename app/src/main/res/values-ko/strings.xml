@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="system">시스템</string>
+    <string name="grip">그립</string>
+    <string name="menu">일시정지\n(메뉴)</string>
+    <string name="trigger">트리거\n\n볼륨 버튼 = 정면 재설정</string>
+    <string name="right_hand">오른손 (눌러서 변경)</string>
+    <string name="left_hand">왼손 (눌러서 변경)</string>
+    <string name="no_sensors">이 폰에는 필요한 센서가 없습니다</string>
+    <string name="connected">PC 연결됨 %1$s</string>
+    <string name="network_error">네트워크 오류: %1$s</string>
+    <string name="waiting">PC를 기다리는 중\n같은 공유기에서 SteamVR을 켜세요</string>
+    <string name="calibrating">영점 보정 중</string>
+    <string name="drift_hint">방향이 틀어지면 화면을 향해 들고 볼륨 버튼</string>
+</resources>

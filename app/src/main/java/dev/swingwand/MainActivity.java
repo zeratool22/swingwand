@@ -30,7 +30,6 @@ import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.Locale;
 
 public final class MainActivity extends Activity implements SensorEventListener {
     private static final int PANEL = Color.rgb(38, 42, 51);
@@ -97,14 +96,14 @@ public final class MainActivity extends Activity implements SensorEventListener 
         root.addView(handButton, small);
 
         LinearLayout row = new LinearLayout(this);
-        row.addView(hold("시스템", Packets.BUTTON_SYSTEM), cell(gap));
-        row.addView(hold("그립", Packets.BUTTON_GRIP), cell(gap));
-        row.addView(hold("일시정지\n(메뉴)", Packets.BUTTON_MENU), cell(0));
+        row.addView(hold(R.string.system, Packets.BUTTON_SYSTEM), cell(gap));
+        row.addView(hold(R.string.grip, Packets.BUTTON_GRIP), cell(gap));
+        row.addView(hold(R.string.menu, Packets.BUTTON_MENU), cell(0));
         LinearLayout.LayoutParams rowSize = new LinearLayout.LayoutParams(-1, 0, 14);
         rowSize.bottomMargin = gap;
         root.addView(row, rowSize);
 
-        TextView fire = panel("트리거\n\n볼륨 버튼 = 정면 재설정", 24);
+        TextView fire = panel(getString(R.string.trigger), 24);
         fire.setOnTouchListener((v, e) -> {
             Boolean down = pressed(e);
             if (down != null) {
@@ -142,8 +141,8 @@ public final class MainActivity extends Activity implements SensorEventListener 
     }
 
     @SuppressLint("ClickableViewAccessibility")
-    private TextView hold(String label, int bit) {
-        TextView t = panel(label, 17);
+    private TextView hold(int label, int bit) {
+        TextView t = panel(getString(label), 17);
         t.setOnTouchListener((v, e) -> {
             Boolean down = pressed(e);
             if (down != null) {
@@ -177,7 +176,7 @@ public final class MainActivity extends Activity implements SensorEventListener 
         hand = value;
         prefs.edit().putInt("hand", value).apply();
         if (link != null) link.hand = value;
-        handButton.setText(value == 1 ? "오른손 (눌러서 변경)" : "왼손 (눌러서 변경)");
+        handButton.setText(value == 1 ? R.string.right_hand : R.string.left_hand);
     }
 
     private final Runnable refresh = new Runnable() {
@@ -189,16 +188,16 @@ public final class MainActivity extends Activity implements SensorEventListener 
             String pc = l == null ? null : l.peerName();
             String text;
             if (gyro == null || accel == null) {
-                text = "이 폰에는 필요한 센서가 없습니다";
+                text = getString(R.string.no_sensors);
             } else if (pc != null) {
-                text = "PC 연결됨 " + pc;
+                text = getString(R.string.connected, pc);
             } else if (l != null && l.error != null) {
-                text = "네트워크 오류: " + l.error;
+                text = getString(R.string.network_error, l.error);
             } else {
-                text = "PC를 기다리는 중\n같은 공유기에서 SteamVR을 켜세요";
+                text = getString(R.string.waiting);
             }
-            status.setText(String.format(Locale.KOREA, "%s\n%s", text,
-                    resting ? "영점 보정 중" : "방향이 틀어지면 화면을 향해 들고 볼륨 버튼"));
+            status.setText(String.join("\n", text,
+                    getString(resting ? R.string.calibrating : R.string.drift_hint)));
             main.postDelayed(this, 500);
         }
     };
