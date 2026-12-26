@@ -24,9 +24,12 @@
 
 ## 설치
 
-1. 아래 "빌드"대로 폰 앱과 드라이버를 빌드한다.
-2. 폰에 앱을 설치한다: `adb install app/build/outputs/apk/debug/app-debug.apk`
-3. SteamVR을 끄고 드라이버를 등록한다: `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
+1. [최신 릴리즈](https://github.com/zeratool22/swingwand/releases/latest)에서 APK와 드라이버 ZIP을 내려받는다.
+2. 폰에서 APK를 열어 앱을 설치한다. 브라우저나 파일 앱의 앱 설치를 허용하라는 안내가 나올 수 있다.
+3. PC에서 ZIP의 압축을 푼다. SteamVR을 켠 적이 없다면 한 번 켠다. SteamVR을 끄고, 압축을 푼 폴더에서 PowerShell을 열어 드라이버를 등록한다:
+   `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
+
+[직접 빌드](#빌드)해도 된다.
 
 드라이버를 등록하면 가상 헤드셋이 켜진다. 실제 헤드셋을 쓰려면 등록을 해제하거나 `virtualHeadset`을 false로 바꾼다.
 해제는 3번 명령에서 `install`을 `uninstall`로 바꿔 실행한다.
@@ -75,6 +78,9 @@ SteamVR을 끄고 Steam 설치 폴더의 `config\steamvr.vrsettings`(보통 `C:\
 - 폰 앱: JDK 21과 Android SDK 36이 필요하다. SDK 위치는 `ANDROID_HOME` 환경 변수로 알려 준다.
   `./gradlew testDebugUnitTest lintDebug assembleDebug` (Windows 명령 창에서는 `gradlew.bat`)
 - 드라이버: Visual Studio의 C++ 도구와 CMake가 필요하다. Git Bash에서 `bash tools/build_driver.sh`를 실행하면 단위 시험까지 하고 `dist/swingwand`에 만든다.
+
+직접 빌드한 앱은 `adb install app/build/outputs/apk/debug/app-debug.apk`로 설치한다. 드라이버는 프로젝트 폴더에서 [설치](#설치) 3번의 명령으로 등록한다.
+직접 빌드한 앱은 서명 키가 다르므로 릴리즈로 받은 앱을 먼저 지워야 한다.
 
 ## 라이선스
 

@@ -24,9 +24,12 @@ The connection between the phone and the PC is neither encrypted nor authenticat
 
 ## Install
 
-1. Build the phone app and the driver as described under [Build](#build).
-2. Install the app on the phone: `adb install app/build/outputs/apk/debug/app-debug.apk`
-3. Close SteamVR and register the driver: `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
+1. Download the APK and the driver ZIP from the [latest release](https://github.com/zeratool22/swingwand/releases/latest).
+2. Open the APK on the phone to install the app. Android may ask you to allow installs from your browser or file manager.
+3. Extract the ZIP on the PC. If you have never started SteamVR, start it once. Then close it, open PowerShell in the extracted folder and register the driver:
+   `powershell -ExecutionPolicy Bypass -File tools\driver.ps1 install`
+
+You can also [build both yourself](#build).
 
 Registering the driver turns on the virtual headset. To use a real headset, unregister the driver or set `virtualHeadset` to false.
 To unregister, run the command in step 3 with `uninstall` instead of `install`.
@@ -74,6 +77,9 @@ Close SteamVR and add a `driver_swingwand` section to `config\steamvr.vrsettings
 - Phone app: needs JDK 21 and Android SDK 36. Set the `ANDROID_HOME` environment variable to the SDK folder, then run
   `./gradlew testDebugUnitTest lintDebug assembleDebug` (`gradlew.bat` in a Windows command prompt).
 - Driver: needs the Visual Studio C++ tools and CMake. Run `bash tools/build_driver.sh` in Git Bash. It also runs the unit tests and puts the driver in `dist/swingwand`.
+
+Install the app you built with `adb install app/build/outputs/apk/debug/app-debug.apk`. Register the driver with the command in step 3 of [Install](#install), run from the project folder.
+An app you built is signed with a different key, so uninstall the released app first.
 
 ## License
 
